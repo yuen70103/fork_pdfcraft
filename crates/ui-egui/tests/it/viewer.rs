@@ -1677,7 +1677,10 @@ fn the_space_audit_never_shows_another_documents_figures() {
     }
     assert!(crate::support::step_until(&mut h, |h| !rows(h).is_empty()), "the other document's audit");
     assert_ne!(rows(&h), first, "the audit is the active document's");
-    assert!(h.query_by_label("Measuring…").is_none());
+    assert!(
+        crate::support::step_until(&mut h, |h| h.query_by_label("Measuring…").is_none()),
+        "the rendered dialog stops showing the progress label after the audit completes",
+    );
 }
 
 #[test]
